@@ -1,127 +1,49 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11111b">
-<title>SemestaLagu</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11111b"><title>SemestaLagu</title>
 <style>
-:root{color-scheme:dark;--bg:#101018;--panel:#1b1b29;--panel2:#242438;--accent:#9b7bff;--muted:#aaa8bd}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171329,#101018 48%);color:#f7f5ff;font:16px system-ui,Arial,sans-serif;min-height:100vh}
-header{padding:22px 18px 12px;max-width:900px;margin:auto}h1{margin:0;color:#b9a5ff;font-size:29px}header p{margin:6px 0;color:var(--muted)}
-main{max-width:900px;margin:auto;padding:10px 16px 150px}.panel{background:var(--panel);border:1px solid #343349;border-radius:18px;padding:16px;margin:12px 0}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}input,button{font:inherit;border-radius:12px;border:0;padding:12px}
-input{background:var(--panel2);color:white;min-width:0;flex:1;border:1px solid #41405a}
-button{background:var(--accent);color:#100d1d;font-weight:700;cursor:pointer}button.secondary{background:#34334a;color:#fff}button:disabled{opacity:.5}
-#results,#playlist{display:grid;gap:10px}.track{display:flex;gap:12px;align-items:center;background:#242438;border-radius:14px;padding:12px}
-.cover{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#34334a;flex:none}
-.info{min-width:0;flex:1}.info strong,.info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.info small{color:var(--muted);margin-top:4px}
-.track button{padding:9px 12px}.muted{color:var(--muted);font-size:13px}.notice{color:#e5dfff;background:#30294a;padding:12px;border-radius:12px;font-size:14px}
-#player{position:fixed;bottom:0;left:0;right:0;background:#191927ed;backdrop-filter:blur(14px);border-top:1px solid #3a3852;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
-.playerInner{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
-#nowTitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#nowArtist{font-size:13px;color:var(--muted)}
-audio{width:100%;height:38px;grid-column:1/-1}
-h2{font-size:18px;margin:0 0 12px}.tiny{font-size:12px;color:var(--muted)}
-@media(max-width:480px){.track{gap:9px}.cover{width:48px;height:48px}.track button{font-size:13px;padding:9px}}
-</style>
-</head>
-<body>
-<header><h1>🌌 SemestaLagu</h1><p>Temukan musik legal dari katalog Jamendo.</p></header>
+:root{color-scheme:dark;--bg:#101018;--panel:#1b1b29;--panel2:#252538;--accent:#9b7bff;--muted:#aaa8bd}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#1a1430,#101018 55%);color:#f7f5ff;font:16px system-ui,Arial,sans-serif;min-height:100vh}
+header{max-width:950px;margin:auto;padding:22px 18px 12px}h1{margin:0;color:#c2afff;font-size:29px}header p{margin:6px 0;color:var(--muted)}
+main{max-width:950px;margin:auto;padding:10px 16px 165px}.panel{background:var(--panel);border:1px solid #343349;border-radius:18px;padding:16px;margin:12px 0}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}input{font:inherit;padding:12px;border-radius:12px;border:1px solid #41405a;background:var(--panel2);color:white;min-width:0;flex:1}
+button{font:inherit;border:0;border-radius:12px;padding:11px 13px;background:var(--accent);color:#100d1d;font-weight:700;cursor:pointer}button.secondary{background:#37364d;color:white}button.heart{background:#37364d;color:#ff9fbd;padding:9px 11px}
+h2{font-size:18px;margin:0 0 12px}.muted,.tiny{color:var(--muted)}.tiny{font-size:12px}.muted{font-size:14px}
+#results,#playlist,#favorites,#metaResults{display:grid;gap:10px;margin-top:12px}.track{display:flex;gap:11px;align-items:center;background:#252538;border-radius:14px;padding:11px}
+.cover{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#37364d;flex:none}.info{min-width:0;flex:1}.info strong,.info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.info small{color:var(--muted);margin-top:4px;font-size:13px}
+.actions{display:flex;gap:6px;align-items:center}.actions button{font-size:13px;padding:9px}.notice{color:#e5dfff;background:#30294a;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:#302f43;color:white}.tabs button.active{background:var(--accent);color:#100d1d}
+#player{position:fixed;bottom:0;left:0;right:0;background:#191927f2;backdrop-filter:blur(14px);border-top:1px solid #3a3852;padding:11px 15px calc(11px + env(safe-area-inset-bottom));z-index:5}
+.playerInner{max-width:950px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}#nowTitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#nowArtist{font-size:13px;color:var(--muted)}audio{width:100%;height:38px;grid-column:1/-1}a{color:#c5b4ff}.hide{display:none}
+@media(max-width:480px){.track{gap:8px}.cover{width:45px;height:45px}.actions button{font-size:12px;padding:8px}.track .info strong{font-size:14px}}
+</style></head><body>
+<header><h1>🌌 SemestaLagu</h1><p>Temukan musik. Simpan favorit. Dengarkan dengan nyaman.</p></header>
 <main>
-<section class="panel">
- <h2>Hubungkan katalog musik</h2>
- <div class="row"><input id="clientId" placeholder="Tempel Client ID Jamendo di sini" autocomplete="off"><button id="saveId">Simpan</button></div>
- <p class="muted">Masukkan Client ID Jamendo satu kali. Client Secret tidak diperlukan dan jangan pernah ditempel di sini.</p>
- <div id="setupMsg" class="tiny">Client ID disimpan hanya di browser perangkat ini.</div>
-</section>
-<section class="panel">
- <h2>Cari musik</h2>
- <div class="row"><input id="query" placeholder="Cari judul lagu atau nama artis"><button id="searchBtn">Cari</button></div>
- <p class="tiny">Pilih lagu dari hasil pencarian untuk memutarnya atau menambahkannya ke playlist.</p>
- <div id="status" class="muted" style="margin:12px 0">Masukkan Client ID Jamendo, lalu cari lagu.</div>
- <div id="results"></div>
-</section>
-<section class="panel">
- <div class="row" style="justify-content:space-between"><h2>Playlist saya</h2><button class="secondary" id="clearList">Kosongkan</button></div>
- <div id="playlist" class="muted">Playlist masih kosong.</div>
-</section>
-<section class="panel">
- <h2>Tentang pemutaran</h2>
- <p class="muted">SemestaLagu memutar audio yang disediakan oleh Jamendo. Ketersediaan lagu, wilayah, dan ketentuan lisensi mengikuti Jamendo serta pemilik musik. Katalog ini bukan seluruh lagu komersial dunia.</p>
-</section>
+<section class="panel"><h2>Hubungkan Jamendo</h2><div class="row"><input id="clientId" placeholder="Tempel Client ID Jamendo" autocomplete="off"><button id="saveId">Simpan ID</button></div><p class="tiny">Masukkan Client ID saja. Jangan masukkan Client Secret. ID disimpan di browser HP ini.</p><div id="setupMsg" class="tiny">Client ID belum diatur.</div></section>
+<section class="panel"><h2>Cari musik</h2><div class="row"><input id="query" placeholder="Judul lagu atau nama artis"><button id="searchBtn">Cari</button></div><div id="status" class="muted" style="margin-top:12px">Masukkan Client ID Jamendo untuk mencari musik yang bisa diputar.</div><div id="results"></div></section>
+<section class="panel"><h2>Jelajahi metadata</h2><p class="tiny">Cari informasi rekaman dan artis melalui MusicBrainz. Metadata tidak berarti audionya tersedia untuk diputar.</p><div class="row"><input id="metaQuery" placeholder="Cari metadata lagu / artis"><button id="metaBtn">Cari info</button></div><div id="metaStatus" class="muted" style="margin-top:10px"></div><div id="metaResults"></div></section>
+<section class="panel"><div class="tabs"><button class="active" id="tabPlaylist">Playlist</button><button id="tabFav" class="secondary">Favorit ♥</button></div><div id="playlist"></div><div id="favorites" class="hide"></div></section>
+<section class="panel"><h2>Buka di Spotify</h2><p class="muted">Cari judul atau artis di Spotify. Tombol ini membuka situs/aplikasi Spotify; pemutaran mengikuti akun dan ketentuan Spotify.</p><div class="row"><input id="spotifyQuery" placeholder="Nama lagu atau artis"><button id="spotifyBtn">Cari Spotify</button></div></section>
+<section class="panel"><h2>Catatan katalog</h2><p class="tiny">Jamendo menyediakan katalog musik yang tersedia di platformnya, bukan seluruh katalog komersial dunia. Ketersediaan audio dan lisensi mengikuti ketentuan tiap lagu dan Jamendo.</p></section>
 </main>
-<div id="player">
- <div class="playerInner">
-  <div><div id="nowTitle">Belum ada lagu diputar</div><div id="nowArtist">Cari lagu untuk mulai mendengarkan</div></div>
-  <button id="nextBtn" class="secondary">Berikutnya ⏭</button>
-  <audio id="audio" controls preload="none"></audio>
- </div>
-</div>
+<div id="player"><div class="playerInner"><div><div id="nowTitle">Belum ada lagu diputar</div><div id="nowArtist">Pilih lagu dari hasil pencarian</div></div><button id="nextBtn" class="secondary">Berikutnya ⏭</button><audio id="audio" controls preload="none"></audio></div></div>
 <script>
-(function(){
- const $=id=>document.getElementById(id);
- let clientId=localStorage.getItem('semestalagu_client_id')||'';
- let playlist=JSON.parse(localStorage.getItem('semestalagu_playlist')||'[]');
- let currentIndex=-1, results=[];
- $('clientId').value=clientId;
- function status(s){$('status').textContent=s}
- function savePlaylist(){localStorage.setItem('semestalagu_playlist',JSON.stringify(playlist));renderPlaylist()}
- function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- function trackCard(t,idx,where){
-  const div=document.createElement('div');div.className='track';
-  const img=document.createElement('img');img.className='cover';img.alt='';img.src=t.image||'';img.onerror=()=>{img.style.visibility='hidden'};
-  const info=document.createElement('div');info.className='info';
-  const name=document.createElement('strong');name.textContent=t.name||'Tanpa judul';
-  const artist=document.createElement('small');artist.textContent=t.artist_name||'Artis tidak diketahui';
-  info.append(name,artist);
-  const play=document.createElement('button');play.textContent='▶ Putar';play.onclick=()=>playTrack(t,idx,where);
-  const add=document.createElement('button');add.textContent='＋';add.className='secondary';add.title='Tambah ke playlist';add.onclick=()=>{if(!playlist.some(x=>x.id===t.id)){playlist.push(t);savePlaylist();}else status('Lagu sudah ada di playlist.')};
-  div.append(img,info,play,add);return div;
- }
- function renderPlaylist(){
-  const el=$('playlist');el.innerHTML='';
-  if(!playlist.length){el.textContent='Playlist masih kosong.';return}
-  playlist.forEach((t,i)=>el.append(trackCard(t,i,'playlist')));
- }
- function playTrack(t,idx,where){
-  if(!t.audio){status('Audio lagu ini tidak tersedia. Coba lagu lain.');return}
-  $('audio').src=t.audio;$('nowTitle').textContent=t.name||'Tanpa judul';$('nowArtist').textContent=t.artist_name||'';
-  $('audio').play().then(()=>status('Sedang memutar: '+t.name)).catch(()=>status('Tekan tombol Play pada pemutar di bagian bawah layar.'));
-  currentIndex=idx;
- }
- async function search(){
-  if(!clientId){status('Masukkan Client ID Jamendo terlebih dahulu.');$('clientId').focus();return}
-  const q=$('query').value.trim();if(!q){status('Ketik judul lagu atau nama artis.');return}
-  $('results').innerHTML='';status('Sedang mencari musik...');
-  try{
-   const url=new URL('https://api.jamendo.com/v3.0/tracks/');
-   url.search=new URLSearchParams({client_id:clientId,format:'json',limit:'25',search:q,audioformat:'mp32',include:'musicinfo'}).toString();
-   const res=await fetch(url.toString());if(!res.ok)throw new Error('Permintaan katalog gagal ('+res.status+').');
-   const data=await res.json();if(data.headers&&data.headers.status==='failed')throw new Error(data.headers.error_message||'Client ID tidak diterima.');
-   results=data.results||[];
-   if(!results.length){status('Tidak ada hasil. Coba kata pencarian lain.');return}
-   status('Ditemukan '+results.length+' lagu. Pilih Putar untuk mendengarkan.');
-   results.forEach((t,i)=>$('results').append(trackCard(t,i,'results')));
-  }catch(e){status('Tidak dapat mengambil musik: '+e.message+' Periksa Client ID dan koneksi internet.')}
- }
- $('saveId').onclick=()=>{
-  const v=$('clientId').value.trim();
-  if(!v){$('setupMsg').textContent='Client ID belum diisi.';return}
-  clientId=v;localStorage.setItem('semestalagu_client_id',clientId);$('setupMsg').textContent='Client ID tersimpan. Sekarang kamu bisa mencari musik.';status('Siap mencari musik.');
- };
- $('searchBtn').onclick=search;
- $('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
- $('clearList').onclick=()=>{playlist=[];savePlaylist()};
- $('nextBtn').onclick=()=>{
-  if(!playlist.length){status('Tambahkan lagu ke playlist dahulu.');return}
-  const next=(currentIndex+1)%playlist.length;playTrack(playlist[next],next,'playlist');
- };
- $('audio').addEventListener('ended',()=>{
-  if(playlist.length){const next=(currentIndex+1)%playlist.length;playTrack(playlist[next],next,'playlist')}
- });
- renderPlaylist();
- if(clientId){$('setupMsg').textContent='Client ID sudah tersimpan di perangkat ini.';status('Client ID siap. Cari musik favoritmu.')}
+(()=>{
+const $=id=>document.getElementById(id);let clientId=localStorage.getItem('semestalagu_client_id')||'';let playlist=JSON.parse(localStorage.getItem('semestalagu_playlist')||'[]');let favorites=JSON.parse(localStorage.getItem('semestalagu_favorites')||'[]');let currentTrack=null;
+$('clientId').value=clientId;
+function say(s){$('status').textContent=s}function isFav(t){return favorites.some(x=>x.id===t.id)}
+function card(t){const d=document.createElement('div');d.className='track';const im=document.createElement('img');im.className='cover';im.alt='';im.src=t.image||'';im.onerror=()=>im.style.visibility='hidden';const inf=document.createElement('div');inf.className='info';const b=document.createElement('strong');b.textContent=t.name||'Tanpa judul';const sm=document.createElement('small');sm.textContent=t.artist_name||'Artis tidak diketahui';inf.append(b,sm);const acts=document.createElement('div');acts.className='actions';const play=document.createElement('button');play.textContent='▶';play.title='Putar';play.onclick=()=>playTrack(t);const add=document.createElement('button');add.textContent='＋';add.title='Tambah ke playlist';add.className='secondary';add.onclick=()=>{if(!playlist.some(x=>x.id===t.id)){playlist.push(t);save();say('Ditambahkan ke playlist.')}else say('Lagu sudah ada di playlist.')};const fav=document.createElement('button');fav.textContent=isFav(t)?'♥':'♡';fav.title='Favorit';fav.className='heart';fav.onclick=()=>{if(isFav(t))favorites=favorites.filter(x=>x.id!==t.id);else favorites.push(t);save()};acts.append(play,add,fav);d.append(im,inf,acts);return d}
+function renderLists(){$('playlist').innerHTML='';$('favorites').innerHTML='';if(!playlist.length)$('playlist').textContent='Playlist masih kosong. Tambahkan lagu dari hasil pencarian.';playlist.forEach(t=>$('playlist').append(card(t)));if(!favorites.length)$('favorites').textContent='Belum ada lagu favorit. Tekan ♡ pada lagu.';favorites.forEach(t=>$('favorites').append(card(t)))}
+function save(){localStorage.setItem('semestalagu_playlist',JSON.stringify(playlist));localStorage.setItem('semestalagu_favorites',JSON.stringify(favorites));renderLists()}
+function playTrack(t){if(!t.audio){say('Audio tidak tersedia untuk lagu ini. Coba lagu lain.');return}currentTrack=t;$('audio').src=t.audio;$('nowTitle').textContent=t.name||'Tanpa judul';$('nowArtist').textContent=t.artist_name||'';$('audio').play().then(()=>say('Memutar: '+t.name)).catch(()=>say('Tekan tombol Play pada pemutar di bagian bawah layar.'))}
+async function searchTracks(){if(!clientId){say('Masukkan Client ID Jamendo terlebih dahulu.');$('clientId').focus();return}const q=$('query').value.trim();if(!q){say('Ketik judul lagu atau nama artis.');return}$('results').innerHTML='';say('Sedang mencari di Jamendo...');try{const u=new URL('https://api.jamendo.com/v3.0/tracks/');u.search=new URLSearchParams({client_id:clientId,format:'json',limit:'25',search:q,audioformat:'mp32',include:'musicinfo'}).toString();const r=await fetch(u);if(!r.ok)throw Error('Permintaan gagal ('+r.status+')');const data=await r.json();if(data.headers?.status==='failed')throw Error(data.headers.error_message||'Client ID tidak diterima.');const tracks=data.results||[];if(!tracks.length){say('Tidak ada hasil. Coba kata pencarian lain.');return}say('Ditemukan '+tracks.length+' lagu. Tekan ▶ untuk memutar.');tracks.forEach(t=>$('results').append(card(t)))}catch(e){say('Gagal mengambil katalog: '+e.message+'. Periksa koneksi dan Client ID.')}}
+async function searchMetadata(){const q=$('metaQuery').value.trim();$('metaResults').innerHTML='';if(!q){$('metaStatus').textContent='Masukkan judul lagu atau artis.';return}$('metaStatus').textContent='Mencari MusicBrainz...';try{const url='https://musicbrainz.org/ws/2/recording/?query='+encodeURIComponent(q)+'&fmt=json&limit=10';const r=await fetch(url,{headers:{'Accept':'application/json'}});if(!r.ok)throw Error();const data=await r.json(),items=data.recordings||[];if(!items.length){$('metaStatus').textContent='Metadata tidak ditemukan.';return}$('metaStatus').textContent='Hasil metadata MusicBrainz:';items.forEach(x=>{const d=document.createElement('div');d.className='track';const info=document.createElement('div');info.className='info';const title=document.createElement('strong');title.textContent=x.title||'Tanpa judul';const artist=document.createElement('small');artist.textContent=(x['artist-credit']||[]).map(a=>a.name||a.artist?.name||'').join('');const extra=document.createElement('small');extra.textContent='Rilis: '+((x.releases||[])[0]?.title||'Tidak tercantum');info.append(title,artist,extra);d.append(info);if(x.id){const link=document.createElement('a');link.href='https://musicbrainz.org/recording/'+x.id;link.target='_blank';link.rel='noopener';link.textContent='Detail';d.append(link)}$('metaResults').append(d)})}catch(e){$('metaStatus').textContent='Tidak bisa memuat metadata saat ini. Coba lagi nanti.'}}
+$('saveId').onclick=()=>{const v=$('clientId').value.trim();if(!v){$('setupMsg').textContent='Client ID belum diisi.';return}clientId=v;localStorage.setItem('semestalagu_client_id',v);$('setupMsg').textContent='Client ID tersimpan di perangkat ini.';say('Siap mencari musik.')};
+$('searchBtn').onclick=searchTracks;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')searchTracks()});$('metaBtn').onclick=searchMetadata;$('metaQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchMetadata()});
+$('spotifyBtn').onclick=()=>{const q=$('spotifyQuery').value.trim();if(q)window.open('https://open.spotify.com/search/'+encodeURIComponent(q),'_blank','noopener')};
+$('tabPlaylist').onclick=()=>{$('playlist').classList.remove('hide');$('favorites').classList.add('hide');$('tabPlaylist').classList.add('active');$('tabFav').classList.remove('active')};
+$('tabFav').onclick=()=>{$('favorites').classList.remove('hide');$('playlist').classList.add('hide');$('tabFav').classList.add('active');$('tabPlaylist').classList.remove('active')};
+$('nextBtn').onclick=()=>{if(!playlist.length){say('Playlist masih kosong.');return}let i=currentTrack?playlist.findIndex(x=>x.id===currentTrack.id):-1;playTrack(playlist[(i+1)%playlist.length])};
+$('audio').addEventListener('ended',()=>{if(playlist.length){let i=currentTrack?playlist.findIndex(x=>x.id===currentTrack.id):-1;playTrack(playlist[(i+1)%playlist.length])}});
+renderLists();if(clientId){$('setupMsg').textContent='Client ID sudah tersimpan.';say('Siap mencari musik.')}
 })();
-</script>
-</body>
-</html>
+</script></body></html>
