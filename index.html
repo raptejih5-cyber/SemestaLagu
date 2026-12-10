@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemestaLagu</title>
+<style>
+body{margin:0;background:#101018;color:white;font-family:Arial,sans-serif;padding:20px}
+h1{color:#8b5cf6}
+input,button{padding:13px;border:0;border-radius:10px;font-size:16px}
+input{width:65%;background:#252536;color:white}
+button{background:#8b5cf6;color:white}
+.track{background:#222235;padding:15px;border-radius:12px;margin:12px 0}
+.track button{margin-top:8px}
+small{color:#bbb}
+</style>
+</head>
+<body>
+<h1>🌌 SemestaLagu</h1>
+<p>Temukan musik dari seluruh semesta.</p>
+
+<input id="search" placeholder="Cari lagu atau artis...">
+<button onclick="cari()">Cari</button>
+
+<div id="hasil">Cari musik favoritmu.</div>
+
+<script>
+const CLIENT_ID = 9db74e00;
+
+async function cari(){
+ const q=document.getElementById("search").value.trim();
+ const hasil=document.getElementById("hasil");
+ if(!q){hasil.textContent="Masukkan nama lagu atau artis.";return;}
+ hasil.textContent="Sedang mencari...";
+ try{
+  const url="https://api.jamendo.com/v3.0/tracks/?client_id="+CLIENT_ID+"&format=json&limit=20&search="+encodeURIComponent(q)+"&audioformat=mp31";
+  const r=await fetch(url);
+  const data=await r.json();
+  hasil.innerHTML="";
+  if(!data.results||!data.results.length){hasil.textContent="Lagu tidak ditemukan.";return;}
+  data.results.forEach(t=>{
+   const div=document.createElement("div");
+   div.className="track";
+   const judul=document.createElement("b");
+   judul.textContent=t.name;
+   const artis=document.createElement("p");
+   artis.textContent=t.artist_name;
+   const audio=document.createElement("audio");
+   audio.controls=true;
+   audio.src=t.audio;
+   audio.style.width="100%";
+   div.append(judul,artis,audio);
+   hasil.append(div);
+  });
+ }catch(e){hasil.textContent="Gagal memuat musik. Periksa koneksi internet.";}
+}
+</script>
+</body>
+</html>
